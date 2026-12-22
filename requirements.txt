@@ -1,0 +1,16 @@
+numpy==2.5.3
+pandas==3.0.6
+scikit-learn==1.9.1
+joblib==1.6.0
+mlflow==3.16.1
+dvc==3.67.1
+PyYAML==6.0.3
+matplotlib==3.11.2
+requests==2.34.2
+flaml[automl]==2.7.0
+h2o==3.46.0.12
+prefect==3.9.0
+shap==0.54.1
+lime==0.2.0.1
+fairlearn==0.15.0
+interpret==0.7.8

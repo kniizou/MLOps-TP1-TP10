@@ -1,0 +1,86 @@
+import logging
+import time
+import uuid
+
+import joblib
+import pandas as pd
+from fastapi import FastAPI
+from pydantic import BaseModel, ConfigDict, Field
+
+VERSION_MODELE = "1.0.0"
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s %(levelname)s %(message)s"
+)
+journal = logging.getLogger("fraude-api")
+
+# 1. Chargement unique du modele au demarrage
+modele = joblib.load("models/model.pkl")
+app = FastAPI(
+    title="API de detection de fraude",
+    version=VERSION_MODELE
+)
+
+
+# 2. Schema d'entree : types, bornes et refus des champs inconnus
+class Transaction(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    montant: float = Field(
+        gt=0, le=1_000_000, description="montant en MAD"
+    )
+    anciennete: int = Field(
+        ge=0, le=600, description="anciennete du compte, en mois"
+    )
+    freq_24h: int = Field(
+        ge=0, le=500, description="operations sur les 24 dernieres heures"
+    )
+    nuit: int = Field(
+        ge=0, le=1, description="1 si l'operation a lieu la nuit"
+    )
+
+
+# 3. Schema de sortie
+class Prediction(BaseModel):
+    fraude: bool
+    probabilite: float
+    version_modele: str
+    id_requete: str
+
+
+# 4. Routes : etat du service et routes versionnees
+@app.get("/health")
+def health():
+    return {"statut": "ok", "modele_charge": modele is not None}
+
+
+@app.get("/v1/model-info")
+def model_info():
+    return {
+        "version_modele": VERSION_MODELE,
+        "variables": list(modele.feature_names_in_)
+    }
+
+
+@app.post("/v1/predict", response_model=Prediction)
+def predict(t: Transaction):
+    debut = time.perf_counter()
+    X = pd.DataFrame([t.model_dump()])
+    p = float(modele.predict_proba(X)[0, 1])
+    rid = uuid.uuid4().hex[:8]
+    duree = (time.perf_counter() - debut) * 1000
+
+    # 5. Journalisation sans les donnees du client
+    journal.info(
+        "prediction id=%s version=%s proba=%.4f duree_ms=%.1f",
+        rid, VERSION_MODELE, p, duree
+    )
+
+    return Prediction(
+        fraude=p > 0.5,
+        probabilite=round(p, 4),
+        version_modele=VERSION_MODELE,
+        id_requete=rid
+    )
+
+# 6. Les tests seront ajoutes a l'etape 5 du TP.

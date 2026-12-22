@@ -1,0 +1,52 @@
+# Environnements Python
+.venv*/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Fichiers système
+.DS_Store
+.vscode/
+*.swp*
+
+# MLflow
+mlruns/
+mlartifacts/
+*.db
+*.sqlite3
+*.log
+
+# DVC
+.dvc/cache/
+.dvc/tmp/
+.dvc/config.local
+
+# Données générées
+data/transactions.csv
+data/transactions_fuite.csv
+data/prepare/
+data/benali.csv
+
+# Modèles entraînés
+*.pkl
+*.pkcls
+*.joblib
+*.skops
+*.onnx
+*.pt
+*.pth
+knime-automl/
+
+# Sécurité
+.env
+.env.*
+!.env.example
+certs/
+*.key
+*.pem
+
+# Hors périmètre
+tp11-projet/
+node_modules/

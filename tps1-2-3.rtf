@@ -1,0 +1,91 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2907
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\froman\fcharset0 Times-Roman;}
+{\colortbl;\red255\green255\blue255;\red0\green0\blue0;\red110\green110\blue109;}
+{\*\expandedcolortbl;;\cssrgb\c0\c0\c0;\cssrgb\c50631\c50630\c50126;}
+{\*\listtable{\list\listtemplateid1\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat0\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid1\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid1}
+{\list\listtemplateid2\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat0\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid101\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid2}
+{\list\listtemplateid3\listhybrid{\listlevel\levelnfc0\levelnfcn0\leveljc0\leveljcn0\levelfollow0\levelstartat1\levelspace360\levelindent0{\*\levelmarker \{decimal\}}{\leveltext\leveltemplateid201\'01\'00;}{\levelnumbers\'01;}\fi-360\li720\lin720 }{\listname ;}\listid3}
+{\list\listtemplateid4\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat0\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid301\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid4}
+{\list\listtemplateid5\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat0\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid401\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid5}
+{\list\listtemplateid6\listhybrid{\listlevel\levelnfc23\levelnfcn23\leveljc0\leveljcn0\levelfollow0\levelstartat0\levelspace360\levelindent0{\*\levelmarker \{disc\}}{\leveltext\leveltemplateid501\'01\uc0\u8226 ;}{\levelnumbers;}\fi-360\li720\lin720 }{\listname ;}\listid6}}
+{\*\listoverridetable{\listoverride\listid1\listoverridecount0\ls1}{\listoverride\listid2\listoverridecount0\ls2}{\listoverride\listid3\listoverridecount0\ls3}{\listoverride\listid4\listoverridecount0\ls4}{\listoverride\listid5\listoverridecount0\ls5}{\listoverride\listid6\listoverridecount0\ls6}}
+\paperw11900\paperh16840\margl1440\margr1440\vieww30040\viewh15980\viewkind0
+\deftab720
+\pard\pardeftab720\sa298\partightenfactor0
+
+\f0\fs26 \cf0 \expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 TP 1\
+\pard\pardeftab720\sa240\partightenfactor0
+\cf0 1. Quelle diff\'e9rence faites-vous entre un param\'e8tre et une m\'e9trique dans MLflow ? Donnez un exemple de chaque.\
+\pard\tx220\tx720\pardeftab720\li720\fi-720\partightenfactor0
+\ls1\ilvl0\cf0 \kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	\uc0\u8226 	}\expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 Un param\'e8tre est un r\'e9glage choisi avant l\'92entra\'eenement. Exemple : n_estimators = 300.\
+\ls1\ilvl0\kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	\uc0\u8226 	}\expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 Une m\'e9trique est un r\'e9sultat mesur\'e9 apr\'e8s l\'92entra\'eenement. Exemple : f1 = 0.86.\
+\pard\pardeftab720\sa240\partightenfactor0
+\cf0 \strokec2 Le param\'e8tre est ce que tu d\'e9cides, la m\'e9trique est ce que tu obtiens.\
+2. Deux ex\'e9cutions ont un F1 tr\'e8s proche mais des dur\'e9es tr\'e8s diff\'e9rentes. Laquelle promouvez-vous, et pourquoi ?\uc0\u8232 Je promeus la plus rapide. \'c0 qualit\'e9 \'e9gale, un mod\'e8le rapide co\'fbte moins cher \'e0 faire tourner, r\'e9pond plus vite aux clients et est plus simple \'e0 d\'e9ployer.\
+3. \'c0 quoi sert l\'92alias production plut\'f4t que le num\'e9ro de version dans le code du service d\'92inf\'e9rence ?\uc0\u8232 Avec l\'92alias, le code ne change jamais : il charge toujours models:/fraude@production. Pour changer de mod\'e8le, on d\'e9place l\'92alias dans MLflow au lieu de modifier et red\'e9ployer le code.\
+4. Que contient exactement le fichier .dvc, et pourquoi Git ne doit-il pas suivre le CSV lui-m\'eame ?\
+\pard\tx220\tx720\pardeftab720\li720\fi-720\partightenfactor0
+\ls2\ilvl0\cf0 \kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	\uc0\u8226 	}\expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 Le fichier .dvc contient l\'92empreinte md5 du CSV, sa taille et son chemin. C\'92est un petit pointeur (97 octets).\
+\ls2\ilvl0\kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	\uc0\u8226 	}\expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 Git n\'92est pas fait pour les gros fichiers de donn\'e9es : le d\'e9p\'f4t deviendrait lourd et lent. Git suit donc le pointeur, et DVC s\'92occupe des donn\'e9es.\
+\pard\pardeftab720\sa240\partightenfactor0
+\cf0 \strokec2 5. Citez deux informations qu\'92il faudrait journaliser en plus pour qu\'92une ex\'e9cution soit vraiment reproductible.\
+\pard\tx220\tx720\pardeftab720\li720\fi-720\partightenfactor0
+\ls3\ilvl0\cf0 \kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	1	}\expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 Le commit Git (la version exacte du code).\
+\ls3\ilvl0\kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	2	}\expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 La version des donn\'e9es (ou leur empreinte DVC).\
+\pard\pardeftab720\sa240\partightenfactor0
+\cf0 \strokec2 On peut aussi citer les versions des biblioth\'e8ques (requirements.txt) ou la graine al\'e9atoire.\
+\pard\pardeftab720\partightenfactor0
+\cf3 \strokec3 \
+\pard\pardeftab720\sa298\partightenfactor0
+\cf0 \strokec2 TP 2\
+\pard\pardeftab720\sa240\partightenfactor0
+\cf0 1. Pourquoi l\'92\'e9tape d\'92entra\'eenement ne doit-elle jamais refaire elle-m\'eame le d\'e9coupage train / test ?\uc0\u8232 Si chaque \'e9tape refaisait le d\'e9coupage, le test pourrait changer d\'92une ex\'e9cution \'e0 l\'92autre. On ne comparerait plus les mod\'e8les sur les m\'eames lignes et les r\'e9sultats ne seraient plus comparables. Le d\'e9coupage se fait une seule fois, dans l\'92\'e9tape de pr\'e9paration.\
+2. Quel int\'e9r\'eat y a-t-il \'e0 structurer les ex\'e9cutions en parent et enfants plut\'f4t qu\'92en une seule ?\uc0\u8232 On voit chaque \'e9tape s\'e9par\'e9ment (dur\'e9e, erreur, fichiers produits) tout en gardant une vue d\'92ensemble avec le run parent. Si \'e7a plante, on sait tout de suite quelle \'e9tape pose probl\'e8me.\
+3. Le seuil de validation est fix\'e9 \'e0 0,82. Comment le choisiriez-vous dans un vrai projet ?\uc0\u8232 Je le choisirais avec le m\'e9tier : combien co\'fbte une fraude manqu\'e9e, combien co\'fbte une fausse alerte, quelle performance minimale est acceptable. On peut aussi partir de la performance du mod\'e8le actuellement en production : le nouveau mod\'e8le doit au moins faire aussi bien.\
+4. Que se passe-t-il si deux \'e9tudiants lancent le pipeline avec des params.yaml diff\'e9rents sans le versionner ?\uc0\u8232 Ils obtiennent des r\'e9sultats diff\'e9rents sans savoir pourquoi, et personne ne peut reproduire le r\'e9sultat de l\'92autre. D\'92o\'f9 l\'92int\'e9r\'eat de versionner params.yaml dans Git.\
+5. Quelle \'e9tape du pipeline serait la plus co\'fbteuse sur un vrai jeu de donn\'e9es, et que cela implique-t-il ?\uc0\u8232 L\'92entra\'eenement : il peut durer des heures et demander des GPU. Cela implique de ne pas le relancer pour rien, d\'92utiliser un cache (comme DVC, qui ne relance que ce qui a chang\'e9) et de pr\'e9voir des machines adapt\'e9es.\
+6. Avec stratify=df['fraude'], le F1 passe de 0,8636 \'e0 0,7849. Le mod\'e8le est-il devenu moins bon ? Que mesure-t-on r\'e9ellement ?\uc0\u8232 Non, le mod\'e8le n\'92est pas forc\'e9ment moins bon. Avec stratify, le d\'e9coupage est diff\'e9rent, donc le jeu de test est diff\'e9rent. On a chang\'e9 la \'ab copie d\'92examen \'bb, pas l\'92\'e9l\'e8ve. On mesure la performance sur un \'e9chantillon pr\'e9cis, et ce chiffre d\'e9pend de cet \'e9chantillon. Pour comparer deux mod\'e8les, il faut donc le m\'eame test, ce qui est justement l\'92int\'e9r\'eat du random_state fixe.\
+\pard\pardeftab720\partightenfactor0
+\cf3 \strokec3 \
+\pard\pardeftab720\sa298\partightenfactor0
+\cf0 \strokec2 TP 3\
+\pard\pardeftab720\sa240\partightenfactor0
+\cf0 1. Citez trois \'e9l\'e9ments contenus dans le dossier model en plus du fichier s\'e9rialis\'e9, et leur utilit\'e9.\
+\pard\tx220\tx720\pardeftab720\li720\fi-720\partightenfactor0
+\ls4\ilvl0\cf0 \kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	\uc0\u8226 	}\expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 MLmodel : d\'e9crit le mod\'e8le et sa signature (les colonnes et types attendus en entr\'e9e).\
+\ls4\ilvl0\kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	\uc0\u8226 	}\expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 conda.yaml / python_env.yaml : d\'e9crivent l\'92environnement (version de Python et biblioth\'e8ques).\
+\ls4\ilvl0\kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	\uc0\u8226 	}\expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 requirements.txt : la liste des biblioth\'e8ques \'e0 installer pour refaire tourner le mod\'e8le ailleurs.\
+\pard\pardeftab720\sa240\partightenfactor0
+\cf0 \strokec2 2. Quelle est la diff\'e9rence entre une version et un alias ? Pourquoi le service d\'92inf\'e9rence utilise-t-il un alias ?\
+\pard\tx220\tx720\pardeftab720\li720\fi-720\partightenfactor0
+\ls5\ilvl0\cf0 \kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	\uc0\u8226 	}\expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 Une version est un num\'e9ro fixe (v1, v2, v3) qui d\'e9signe toujours le m\'eame mod\'e8le.\
+\ls5\ilvl0\kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	\uc0\u8226 	}\expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 Un alias est une \'e9tiquette mobile (production) qu\'92on peut coller sur n\'92importe quelle version.\
+\pard\pardeftab720\sa240\partightenfactor0
+\cf0 \strokec2 Le service utilise l\'92alias pour que changer ou annuler un mod\'e8le ne demande aucune modification de code : on d\'e9place juste l\'92\'e9tiquette.\
+3. Vous devez expliquer une d\'e9cision prise il y a six mois. Quelles informations journalis\'e9es mobilisez-vous ?\
+\pard\tx220\tx720\pardeftab720\li720\fi-720\partightenfactor0
+\ls6\ilvl0\cf0 \kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	\uc0\u8226 	}\expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 Les param\'e8tres et les m\'e9triques du run.\
+\ls6\ilvl0\kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	\uc0\u8226 	}\expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 Les tags : commit Git (quel code), version des donn\'e9es, auteur.\
+\ls6\ilvl0\kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	\uc0\u8226 	}\expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 Les artefacts : matrice de confusion, importance des variables.\
+\ls6\ilvl0\kerning1\expnd0\expndtw0 \outl0\strokewidth0 {\listtext	\uc0\u8226 	}\expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 Le mod\'e8le packag\'e9 avec sa signature et son environnement.\
+\pard\pardeftab720\sa240\partightenfactor0
+\cf0 \strokec2 Avec tout \'e7a, on peut comprendre pourquoi on a choisi ce mod\'e8le et m\'eame le rejouer.\
+4. Pourquoi journaliser le commit Git et la version du jeu de donn\'e9es comme tags de l\'92ex\'e9cution ?\uc0\u8232 Un r\'e9sultat d\'e9pend de deux choses : le code et les donn\'e9es. Avec le commit et la version des donn\'e9es, on retrouve exactement ce qui a produit le mod\'e8le. Sans eux, on ne peut pas reproduire ni expliquer le r\'e9sultat.\
+5. Quel est l\'92int\'e9r\'eat de la signature du mod\'e8le pour l\'92\'e9quipe qui d\'e9veloppera l\'92API au TP 10 ?\uc0\u8232 La signature dit exactement quelles colonnes envoyer, avec quel type. L\'92\'e9quipe n\'92a pas \'e0 deviner le format, et l\'92API refuse automatiquement les requ\'eates mal form\'e9es avec une erreur claire (comme \'e0 l\'92\'e9tape 7).\
+}
