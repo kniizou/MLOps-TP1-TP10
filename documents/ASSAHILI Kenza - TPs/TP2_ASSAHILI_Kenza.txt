@@ -1,0 +1,16 @@
+ASSAHILI Kenza
+TP 2 - Mettre en œuvre un pipeline MLOps simple
+
+Réponses aux questions du compte rendu
+
+1. Pour garder les mêmes données d'entraînement et de test à chaque étape. Un nouveau découpage risquerait de fausser l'évaluation.
+
+2. L'exécution parente regroupe tout le pipeline, tandis que les enfants permettent de suivre chaque étape et de repérer facilement un problème.
+
+3. Je fixerais le seuil en fonction des besoins métier, du coût des erreurs et des résultats sur un jeu de validation indépendant.
+
+4. Les résultats peuvent être différents sans qu'on sache pourquoi. Il devient difficile de comparer les exécutions ou de les reproduire.
+
+5. L'entraînement est souvent l'étape la plus coûteuse, surtout avec beaucoup de données. Il faut prévoir les ressources nécessaires et éviter de le relancer inutilement.
+
+6. Pas forcément. Le découpage stratifié change les données d'entraînement et de test. Le F1 mesure la performance sur un jeu précis, en combinant précision et rappel.

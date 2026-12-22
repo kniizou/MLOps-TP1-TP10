@@ -1,0 +1,14 @@
+ASSAHILI Kenza
+TP 3 - Enregistrer modèles et artefacts dans MLflow
+
+Réponses aux questions du compte rendu
+
+1. MLmodel décrit le modèle et sa signature, requirements.txt liste les dépendances, et python_env.yaml décrit l'environnement Python nécessaire.
+
+2. Une version identifie un modèle enregistré. Un alias est un nom modifiable qui pointe vers une version, ce qui permet de changer le modèle servi sans changer le code.
+
+3. Je retrouve la version du modèle utilisée grâce au journal de prédiction, puis son run MLflow, ses paramètres, ses métriques, le commit Git, les données et les artefacts d'évaluation.
+
+4. Ces tags permettent de retrouver exactement le code et les données ayant servi à entraîner le modèle.
+
+5. La signature précise les entrées et sorties attendues et leurs types. Elle aide à définir le contrat de l'API et à refuser les entrées incompatibles.

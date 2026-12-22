@@ -1,0 +1,24 @@
+ASSAHILI Kenza
+TP 11 - Applications web et mobile : Flask, Django, Flutter ou React Native
+
+Réponses aux questions du compte rendu
+
+1. Le modèle sait calculer une prédiction mais ne connaît pas les règles métier sur les montants. On valide les entrées dans le formulaire du navigateur, côté serveur Flask ou Django et dans le schéma de l'API.
+
+2. Flask doit recevoir le nouveau fichier model.pkl et être redémarré. Django appelle une API séparée : le modèle peut être mis à jour côté API sans changer Django, tant que le contrat reste identique.
+
+3. models.py définit les tables, forms.py les champs et leur validation, views.py la logique, urls.py les routes et admin.py l'historique accessible dans l'administration. La base garde les données saisies et le résultat pour le suivi ; le journal API ne garde pas les données personnelles.
+
+4. CORS est une règle de sécurité du navigateur pour les requêtes entre origines différentes. Django appelle l'API côté serveur et une application native n'est pas soumise à cette règle. Il faut ajouter l'origine exacte du port 8090 à la liste autorisée.
+
+5. Dans l'émulateur, localhost désigne l'émulateur lui-même. 10.0.2.2 désigne l'ordinateur hôte dans l'émulateur Android, pas dans Chrome. kIsWeb permet de choisir localhost sur le web. Sur un vrai téléphone, on utilise l'adresse IP locale de l'ordinateur sur le même réseau.
+
+6. Pour vérifier la communication et la gestion des erreurs indépendamment de l'écran. Sans délai d'attente, le serveur muet pourrait laisser l'appel bloqué très longtemps.
+
+7. Les quatre états sont : initial, chargement, résultat et erreur. Désactiver le bouton pendant l'appel évite les doubles envois.
+
+8. L'adresse, le port et le contrat de l'API sont restés les mêmes. Les applications n'ont donc pas besoin de savoir si le service tourne directement ou dans Docker.
+
+9. La clé de Django reste côté serveur, contrairement à celle intégrée dans l'application mobile qui peut être récupérée. Une application grand public doit utiliser une authentification utilisateur avec des jetons individuels de courte durée.
+
+10. L'API doit être accessible en HTTPS avec un certificat valide. L'application doit utiliser l'URL HTTPS et retirer l'autorisation spéciale permettant le HTTP en clair.

@@ -1,0 +1,16 @@
+ASSAHILI Kenza
+TP 6 - Créer et déployer un modèle AutoML
+
+Réponses aux questions du compte rendu
+
+1. Un Stacked Ensemble combine les prédictions de plusieurs modèles à l'aide d'un modèle final. Expliquer une décision devient plus compliqué, car plusieurs modèles interviennent.
+
+2. max_models fixe le nombre de modèles, seed fixe l'aléatoire et l'exclusion du Deep Learning aide à la reproductibilité. Avec 60 secondes, le nombre d'essais dépendrait de la vitesse de la machine.
+
+3. H2O utilise un serveur Java distant du processus Python et un ensemble de modèles, ce qui ajoute du temps de calcul et des échanges. Pour un paiement en temps réel, je choisirais FLAML, plus léger et rapide.
+
+4. Le modèle était chargé dans la mémoire du serveur H2O. Après son redémarrage, l'API est encore accessible mais le modèle a disparu. Un appel de test régulier à l'API avec Prefect ou Node-RED permettrait de détecter la panne.
+
+5. Je choisirais la forêt manuelle si sa latence respecte les exigences métier, car elle a le meilleur F1 et moins de dépendances que H2O. Il faut aussi comparer le rappel, la latence, la taille, l'explicabilité et la fiabilité.
+
+6. Il faut garder le code, les données versionnées, les paramètres et la graine, ainsi que les versions de H2O, Java et Python. Il faut aussi conserver le modèle et son environnement.

@@ -1,0 +1,18 @@
+ASSAHILI Kenza
+TP 5 - Explorer les plateformes AutoML et low-code
+
+Réponses aux questions du compte rendu
+
+1. Les transactions normales sont majoritaires, donc l'accuracy est élevée même si le kNN manque beaucoup de fraudes. La normalisation met les variables à une échelle comparable, ce qui améliore les distances et le F1.
+
+2. Sans graine fixe, on ne retrouve pas forcément les mêmes résultats. KNIME propose Use static random seed, scikit-learn utilise random_state et FLAML utilise seed.
+
+3. Une fraude manquée coûte généralement plus cher qu'une fausse alerte. On peut baisser le seuil de décision pour détecter plus de fraudes, au risque d'augmenter les fausses alertes.
+
+4. La cible fraude contient 0 et 1 mais représente des classes. Dans Orange, il faut la définir comme catégorielle et comme cible. Sinon, elle risque d'être traitée comme une valeur numérique de régression.
+
+5. KNIME automatise le prétraitement, la recherche de modèles et de paramètres par validation croisée, puis fournit un classement et un workflow de déploiement. FLAML automatise la recherche selon un budget et garde ses essais dans les logs. Il faut toujours choisir la cible, la métrique et vérifier les données et l'évaluation.
+
+6. Je versionnerais le fichier .ows et le workflow .knwf avec Git, et le modèle binaire .pkcls avec DVC. Orange nécessite une API Python pour le servir ; KNIME Analytics Platform nécessite une infrastructure de déploiement, comme Business Hub.
+
+7. Non. Le low-code permet surtout de tester rapidement des modèles sans beaucoup programmer. Il est utile aux débutants, aux analystes et pour réaliser des prototypes.

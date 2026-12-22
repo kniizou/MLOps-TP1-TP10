@@ -1,0 +1,22 @@
+ASSAHILI Kenza
+TP 10 - Construire, déployer et sécuriser l'API REST
+
+Réponses aux questions du compte rendu
+
+1. FastAPI aide davantage le développeur : le code 422 indique que montant ne respecte pas le type attendu, alors que 500 signale une erreur interne sans expliquer clairement la saisie incorrecte.
+
+2. 404 : la route n'existe pas. 405 : la méthode HTTP utilisée n'est pas autorisée sur cette route. 422 : les données envoyées ne respectent pas le schéma attendu.
+
+3. API normale : 6,5 ms. API lente : 21,9 ms, soit environ 3,37 fois plus lente. Les tests vérifient les réponses, pas la vitesse. Un test de performance aurait détecté le problème.
+
+4. J'ai obtenu 154 req/s avec un processus et 305 req/s avec deux. La limite de 60 requêtes/minute n'est plus globale, car chaque worker possède son propre compteur. Un compteur partagé comme Redis serait nécessaire.
+
+5. Non, même une clé longue reste lisible si elle circule en HTTP. Il faut combiner une clé robuste avec HTTPS pour protéger les échanges.
+
+6. Il faut limiter aussi les tentatives non authentifiées, par exemple par adresse IP au niveau du proxy ou de la passerelle API, avant la vérification de la clé.
+
+7. .gitignore empêche de versionner .env et .dockerignore empêche de le copier dans l'image. En production, la clé doit être fournie au démarrage via un gestionnaire de secrets ou une variable d'environnement sécurisée.
+
+8. Une probabilité sur une donnée invalide peut sembler correcte alors que le résultat n'a pas de sens. Une erreur explicite permet au client de corriger sa requête.
+
+9. Code API : authentification par clé, validation, limitation de débit, messages d'erreur discrets et journalisation. Déploiement : HTTPS, gestion des secrets et conteneur sans privilèges. La limitation de débit et les journaux doivent aussi être adaptés à l'infrastructure.

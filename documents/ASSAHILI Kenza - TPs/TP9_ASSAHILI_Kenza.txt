@@ -1,0 +1,22 @@
+ASSAHILI Kenza
+TP 9 - Conteneuriser un modèle avec Docker et Kubernetes
+
+Réponses aux questions du compte rendu
+
+1. Une image contient le code et ses dépendances. Un conteneur est une instance de cette image en cours d'exécution. Après avoir modifié api/main.py, il faut reconstruire l'image et recréer le conteneur.
+
+2. == impose des versions précises pour reproduire l'environnement. Une autre version de scikit-learn pourrait être incompatible avec le modèle sérialisé en 1.9.1.
+
+3. Le mauvais ordre a pris 56,7 s lors de mon essai. Pour le bon ordre, la mesure personnelle reste à relever (référence du sujet : 0,6 s). En copiant requirements.txt avant le code, Docker réutilise les couches d'installation en cache.
+
+4. RUN exécute une commande pendant la construction de l'image. CMD indique la commande de démarrage. 0.0.0.0 écoute sur toutes les interfaces du conteneur. EXPOSE ne publie pas le port : il faut par exemple -p 8000:8000.
+
+5. Le Deployment maintient le nombre de pods voulu. Le Service fournit une adresse stable et répartit les requêtes vers les pods portant app: fraude-api. Avec app: fraude, il ne sélectionnerait aucun de ces pods.
+
+6. 0/1 signifie que le conteneur tourne mais n'est pas encore prêt. Sans readinessProbe, Kubernetes pourrait envoyer des requêtes à la version 2.1 défaillante, et les clients recevraient des erreurs.
+
+7. Le sujet indique 0 erreur sur 538 requêtes pendant la mise à jour (mesure personnelle à confirmer). preStop laisse le temps de retirer le pod du trafic avant de l'arrêter, ce qui réduit les coupures.
+
+8. Cohérence : probabilité de référence 0,8899 en local, Docker et Kubernetes.
+   Portabilité : même ID 3800c3fd72b6 avant et après docker save/load.
+   Évolutivité : passage de 2 à 4 pods, répartition des requêtes entre eux et recréation automatique d'un pod supprimé.

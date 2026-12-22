@@ -1,0 +1,22 @@
+ASSAHILI Kenza
+TP 8 - Appliquer des techniques XAI
+
+Réponses aux questions du compte rendu
+
+1. Votre paiement a été signalé car le montant était élevé et l'opération a eu lieu la nuit. Le même paiement effectué de jour aurait un risque estimé de 9,8 % au lieu de 89 %. L'ancienneté de 92 mois n'est pas une solution immédiate.
+
+2. Pas exactement : le montant arrive toujours en tête, mais les autres variables changent d'ordre. La MDI favorise les variables ayant beaucoup de seuils possibles, alors que la permutation mesure la baisse du F1 lorsque la variable est mélangée. Nuit a donc une importance plus forte par permutation.
+
+3. Le montant et la nuit restent positifs et stables. L'ancienneté change de signe avec 500 voisins et la fréquence avec 2 000 voisins. Je ne communiquerais que les contributions stables sur plusieurs essais.
+
+4. La colonne statut_enquete ressort en tête avec une importance de 0,754. Elle n'est connue qu'après l'enquête. Le F1 de 0,9323 est donc artificiellement élevé à cause d'une fuite de données.
+
+5. Je privilégierais la régression logistique avec log(montant) pour signaler les paiements à vérifier. Son F1 de 0,8593 est presque identique à celui de la forêt et ses décisions sont plus faciles à expliquer. Un blocage définitif devrait rester soumis à une revue humaine.
+
+6. Le groupe B compte davantage de clients récents. L'ancienneté joue donc le rôle de variable indirecte. Je comparerais le taux de faux positifs entre groupes : 2,13 % pour B contre 1,08 % pour A.
+
+7. Il faut regrouper les contributions des colonnes qui représentent nuit dans Orange. Pour comparer H2O, il faut tenir compte de l'échelle log-cotes, et comparer les signes et classements ou convertir les explications sur une même échelle, pour la même classe et le même dossier.
+
+8. Le garde-fou 1 la refuserait aussi, car montant_verifie n'est pas dans la liste autorisée. Le garde-fou 2 la détecterait même si elle échappait au premier contrôle : 0,754 / (0,754 + 0,285 + 0,056 + 0,046 + 0,045) = 63,6 %, soit plus de 60 %.
+
+9. Il faut retrouver les données du dossier, la version exacte du modèle, son code et ses données d'entraînement, ainsi que l'explication SHAP, le journal de prédiction et la fiche modèle enregistrée dans MLflow.

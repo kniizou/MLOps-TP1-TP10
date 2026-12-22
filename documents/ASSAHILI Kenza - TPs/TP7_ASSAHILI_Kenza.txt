@@ -1,0 +1,18 @@
+ASSAHILI Kenza
+TP 7 - Automatiser les workflows MLOps
+
+Réponses aux questions du compte rendu
+
+1. Prefect orchestre les tâches, leur ordre, leur planification et leurs relances. Node-RED facilite les automatisations visuelles et les alertes. La CI vérifie automatiquement le code à chaque modification.
+
+2. L'équipe doit recevoir une alerte et retrouver l'exécution échouée dans Prefect, avec la tâche concernée et ses logs. Node-RED peut transmettre la notification par mail ou messagerie.
+
+3. Une panne temporaire du pipeline peut disparaître au prochain essai. En revanche, si la validation échoue parce que le F1 est trop faible, relancer le même contrôle ne changera rien.
+
+4. Un utilisateur pourrait lancer trop de réentraînements et saturer les ressources. Il faut contrôler les accès, limiter les déclenchements et éviter les exécutions simultanées.
+
+5. La règle otherwise a classé un message d'erreur comme une transaction normale. Il faut distinguer explicitement les cas normaux, les fraudes et les erreurs, puis tester les pannes.
+
+6. Une interface graphique facilite la création et la lecture du flux, mais les changements sont moins visibles. L'export JSON aide au versionnement, sans remplacer les tests, le suivi des dépendances ni la gestion des secrets.
+
+7. Une dérive des données ou une baisse du F1 pourrait déclencher un réentraînement. On peut surveiller les distributions ou les métriques sur les nouvelles données et définir un seuil d'alerte.

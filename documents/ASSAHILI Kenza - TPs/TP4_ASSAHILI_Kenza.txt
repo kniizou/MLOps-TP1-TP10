@@ -1,0 +1,14 @@
+ASSAHILI Kenza
+TP 4 - Versionner données et expérimentations avec DVC
+
+Réponses aux questions du compte rendu
+
+1. Git conserve les anciennes versions du fichier dans son historique. Le supprimer du dossier de travail ne supprime donc pas les objets déjà enregistrés.
+
+2. Le fichier .dvc contient le chemin, l'empreinte et la taille des données. Les données sont conservées dans le cache DVC et dans le stockage distant après dvc push.
+
+3. Il risque d'entraîner l'ancien code avec les données actuelles, et donc d'obtenir des résultats différents de ceux de la version v1.
+
+4. max_depth concerne seulement l'entraînement. Les données et les paramètres de préparation n'ont pas changé, donc DVC réutilise son résultat.
+
+5. DVC versionne les données et gère les dépendances du pipeline. MLflow suit les expériences, les métriques et le registre des modèles. Les deux sont complémentaires.

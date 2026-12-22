@@ -1,0 +1,14 @@
+ASSAHILI Kenza
+TP 1 - Découvrir la boîte à outils MLOps
+
+Réponses aux questions du compte rendu
+
+1. Un paramètre est un réglage choisi avant l'entraînement, comme n_estimators = 300. Une métrique mesure les performances du modèle, comme le F1-score.
+
+2. Je choisirais l'exécution la plus rapide si les F1 sont presque identiques. Elle consomme moins de ressources pour un résultat proche.
+
+3. L'alias production désigne le modèle à utiliser. On peut changer de version ou revenir en arrière sans modifier le code du service.
+
+4. Le fichier .dvc contient le chemin, l'empreinte et la taille du fichier suivi. Git garde ce pointeur plutôt que le CSV, ce qui évite d'alourdir son historique.
+
+5. Il faut aussi conserver la version exacte des données et les versions des bibliothèques utilisées.
